@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<structure>
+<type>turing</type>
+<automaton>
+<block id="0" name="q0"><tag>M_ir_inicio_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>M_ir_inicio_s1</tag><x>270.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>R</move></transition>
+<M_ir_inicio_s0/>
+<M_ir_inicio_s1/>
+</automaton>
+</structure>

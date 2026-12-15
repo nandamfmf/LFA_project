@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<structure>
+<type>turing</type>
+<automaton>
+<block id="0" name="voltar"><tag>M_comparar_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="sinalA"><tag>M_comparar_s1</tag><x>270.0</x><y>100.0</y></block>
+<block id="2" name="marcaA"><tag>M_comparar_s2</tag><x>440.0</x><y>100.0</y></block>
+<block id="3" name="direita"><tag>M_comparar_s3</tag><x>610.0</x><y>100.0</y></block>
+<block id="4" name="fim"><tag>M_comparar_s4</tag><x>100.0</x><y>280.0</y><final/></block>
+<block id="5" name="marcaB"><tag>M_comparar_s5</tag><x>270.0</x><y>280.0</y></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>R</move></transition>
+<transition><from>1</from><to>2</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>1</from><to>2</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>2</from><to>2</to><read>X</read><write>X</write><move>R</move></transition>
+<transition><from>2</from><to>3</to><read>1</read><write>X</write><move>R</move></transition>
+<transition><from>2</from><to>4</to><read>#</read><write>#</write><move>S</move></transition>
+<transition><from>3</from><to>3</to><read>1</read><write>1</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>#</read><write>#</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>X</read><write>X</write><move>R</move></transition>
+<transition><from>3</from><to>5</to><read/><write/><move>L</move></transition>
+<transition><from>5</from><to>5</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>5</from><to>0</to><read>1</read><write>X</write><move>L</move></transition>
+<transition><from>5</from><to>4</to><read>+</read><write>+</write><move>S</move></transition>
+<transition><from>5</from><to>4</to><read>-</read><write>-</write><move>S</move></transition>
+<M_comparar_s0/>
+<M_comparar_s1/>
+<M_comparar_s2/>
+<M_comparar_s3/>
+<M_comparar_s4/>
+<M_comparar_s5/>
+</automaton>
+</structure>

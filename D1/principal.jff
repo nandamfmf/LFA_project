@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<structure>
+<type>turing</type>
+<automaton>
+<block id="0" name="tem_sep"><tag>P_tem_sep</tag><x>80.0</x><y>300.0</y><initial/></block>
+<block id="1" name="inicio_fim"><tag>P_inicio_fim</tag><x>80.0</x><y>480.0</y></block>
+<block id="2" name="fim"><tag>P_fim</tag><x>80.0</x><y>620.0</y><final/></block>
+<block id="3" name="inicio_A"><tag>P_inicio_A</tag><x>260.0</x><y>300.0</y></block>
+<block id="4" name="ultimo_Apos"><tag>P_ultimo_Apos</tag><x>440.0</x><y>160.0</y></block>
+<block id="5" name="ultimo_Aneg"><tag>P_ultimo_Aneg</tag><x>440.0</x><y>440.0</y></block>
+<block id="6" name="comparar_pos"><tag>P_comparar_pos</tag><x>640.0</x><y>160.0</y></block>
+<block id="7" name="comparar_neg"><tag>P_comparar_neg</tag><x>640.0</x><y>440.0</y></block>
+<block id="8" name="inicio_apagarA"><tag>P_inicio_apagarA</tag><x>840.0</x><y>220.0</y></block>
+<block id="9" name="apagar_primeiro"><tag>P_apagar_primeiro</tag><x>1040.0</x><y>220.0</y></block>
+<block id="10" name="apagar_ultimo"><tag>P_apagar_ultimo</tag><x>840.0</x><y>380.0</y></block>
+<block id="11" name="restaurar"><tag>P_restaurar</tag><x>1040.0</x><y>440.0</y></block>
+<transition block="true"><from>0</from><to>3</to><read>#</read></transition>
+<transition block="true"><from>0</from><to>1</to><read>1</read></transition>
+<transition block="true"><from>0</from><to>1</to><read>+</read></transition>
+<transition block="true"><from>0</from><to>1</to><read>-</read></transition>
+<transition block="true"><from>1</from><to>2</to><read>+</read></transition>
+<transition block="true"><from>1</from><to>2</to><read>-</read></transition>
+<transition block="true"><from>3</from><to>4</to><read>+</read></transition>
+<transition block="true"><from>3</from><to>5</to><read>-</read></transition>
+<transition block="true"><from>4</from><to>6</to><read>+</read></transition>
+<transition block="true"><from>4</from><to>8</to><read>-</read></transition>
+<transition block="true"><from>5</from><to>7</to><read>-</read></transition>
+<transition block="true"><from>5</from><to>10</to><read>+</read></transition>
+<transition block="true"><from>6</from><to>10</to><read>#</read></transition>
+<transition block="true"><from>6</from><to>8</to><read>+</read></transition>
+<transition block="true"><from>7</from><to>8</to><read>#</read></transition>
+<transition block="true"><from>7</from><to>10</to><read>-</read></transition>
+<transition block="true"><from>8</from><to>9</to><read>+</read></transition>
+<transition block="true"><from>8</from><to>9</to><read>-</read></transition>
+<transition block="true"><from>9</from><to>11</to><read>+</read></transition>
+<transition block="true"><from>9</from><to>11</to><read>-</read></transition>
+<transition block="true"><from>10</from><to>11</to><read>1</read></transition>
+<transition block="true"><from>10</from><to>11</to><read>X</read></transition>
+<transition block="true"><from>10</from><to>11</to><read>+</read></transition>
+<transition block="true"><from>10</from><to>11</to><read>-</read></transition>
+<transition block="true"><from>11</from><to>0</to><read>+</read></transition>
+<transition block="true"><from>11</from><to>0</to><read>-</read></transition>
+<P_tem_sep>
+<block id="0" name="q0"><tag>P_tem_sep_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>P_tem_sep_s1</tag><x>270.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>0</from><to>1</to><read>#</read><write>#</write><move>S</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>L</move></transition>
+<P_tem_sep_s0/>
+<P_tem_sep_s1/>
+</P_tem_sep>
+<P_inicio_fim>
+<block id="0" name="q0"><tag>P_inicio_fim_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>P_inicio_fim_s1</tag><x>270.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>R</move></transition>
+<P_inicio_fim_s0/>
+<P_inicio_fim_s1/>
+</P_inicio_fim>
+<P_fim/>
+<P_inicio_A>
+<block id="0" name="q0"><tag>P_inicio_A_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>P_inicio_A_s1</tag><x>270.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>R</move></transition>
+<P_inicio_A_s0/>
+<P_inicio_A_s1/>
+</P_inicio_A>
+<P_ultimo_Apos>
+<block id="0" name="q0"><tag>P_ultimo_Apos_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>P_ultimo_Apos_s1</tag><x>270.0</x><y>100.0</y></block>
+<block id="2" name="q2"><tag>P_ultimo_Apos_s2</tag><x>440.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>L</move></transition>
+<transition><from>1</from><to>1</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>1</from><to>2</to><read>+</read><write>+</write><move>S</move></transition>
+<transition><from>1</from><to>2</to><read>-</read><write>-</write><move>S</move></transition>
+<P_ultimo_Apos_s0/>
+<P_ultimo_Apos_s1/>
+<P_ultimo_Apos_s2/>
+</P_ultimo_Apos>
+<P_ultimo_Aneg>
+<block id="0" name="q0"><tag>P_ultimo_Aneg_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>P_ultimo_Aneg_s1</tag><x>270.0</x><y>100.0</y></block>
+<block id="2" name="q2"><tag>P_ultimo_Aneg_s2</tag><x>440.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>L</move></transition>
+<transition><from>1</from><to>1</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>1</from><to>2</to><read>+</read><write>+</write><move>S</move></transition>
+<transition><from>1</from><to>2</to><read>-</read><write>-</write><move>S</move></transition>
+<P_ultimo_Aneg_s0/>
+<P_ultimo_Aneg_s1/>
+<P_ultimo_Aneg_s2/>
+</P_ultimo_Aneg>
+<P_comparar_pos>
+<block id="0" name="voltar"><tag>P_comparar_pos_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="sinalA"><tag>P_comparar_pos_s1</tag><x>270.0</x><y>100.0</y></block>
+<block id="2" name="marcaA"><tag>P_comparar_pos_s2</tag><x>440.0</x><y>100.0</y></block>
+<block id="3" name="direita"><tag>P_comparar_pos_s3</tag><x>610.0</x><y>100.0</y></block>
+<block id="4" name="fim"><tag>P_comparar_pos_s4</tag><x>100.0</x><y>280.0</y><final/></block>
+<block id="5" name="marcaB"><tag>P_comparar_pos_s5</tag><x>270.0</x><y>280.0</y></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>R</move></transition>
+<transition><from>1</from><to>2</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>1</from><to>2</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>2</from><to>2</to><read>X</read><write>X</write><move>R</move></transition>
+<transition><from>2</from><to>3</to><read>1</read><write>X</write><move>R</move></transition>
+<transition><from>2</from><to>4</to><read>#</read><write>#</write><move>S</move></transition>
+<transition><from>3</from><to>3</to><read>1</read><write>1</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>#</read><write>#</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>X</read><write>X</write><move>R</move></transition>
+<transition><from>3</from><to>5</to><read/><write/><move>L</move></transition>
+<transition><from>5</from><to>5</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>5</from><to>0</to><read>1</read><write>X</write><move>L</move></transition>
+<transition><from>5</from><to>4</to><read>+</read><write>+</write><move>S</move></transition>
+<transition><from>5</from><to>4</to><read>-</read><write>-</write><move>S</move></transition>
+<P_comparar_pos_s0/>
+<P_comparar_pos_s1/>
+<P_comparar_pos_s2/>
+<P_comparar_pos_s3/>
+<P_comparar_pos_s4/>
+<P_comparar_pos_s5/>
+</P_comparar_pos>
+<P_comparar_neg>
+<block id="0" name="voltar"><tag>P_comparar_neg_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="sinalA"><tag>P_comparar_neg_s1</tag><x>270.0</x><y>100.0</y></block>
+<block id="2" name="marcaA"><tag>P_comparar_neg_s2</tag><x>440.0</x><y>100.0</y></block>
+<block id="3" name="direita"><tag>P_comparar_neg_s3</tag><x>610.0</x><y>100.0</y></block>
+<block id="4" name="fim"><tag>P_comparar_neg_s4</tag><x>100.0</x><y>280.0</y><final/></block>
+<block id="5" name="marcaB"><tag>P_comparar_neg_s5</tag><x>270.0</x><y>280.0</y></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>R</move></transition>
+<transition><from>1</from><to>2</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>1</from><to>2</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>2</from><to>2</to><read>X</read><write>X</write><move>R</move></transition>
+<transition><from>2</from><to>3</to><read>1</read><write>X</write><move>R</move></transition>
+<transition><from>2</from><to>4</to><read>#</read><write>#</write><move>S</move></transition>
+<transition><from>3</from><to>3</to><read>1</read><write>1</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>#</read><write>#</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>3</from><to>3</to><read>X</read><write>X</write><move>R</move></transition>
+<transition><from>3</from><to>5</to><read/><write/><move>L</move></transition>
+<transition><from>5</from><to>5</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>5</from><to>0</to><read>1</read><write>X</write><move>L</move></transition>
+<transition><from>5</from><to>4</to><read>+</read><write>+</write><move>S</move></transition>
+<transition><from>5</from><to>4</to><read>-</read><write>-</write><move>S</move></transition>
+<P_comparar_neg_s0/>
+<P_comparar_neg_s1/>
+<P_comparar_neg_s2/>
+<P_comparar_neg_s3/>
+<P_comparar_neg_s4/>
+<P_comparar_neg_s5/>
+</P_comparar_neg>
+<P_inicio_apagarA>
+<block id="0" name="q0"><tag>P_inicio_apagarA_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>P_inicio_apagarA_s1</tag><x>270.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>R</move></transition>
+<P_inicio_apagarA_s0/>
+<P_inicio_apagarA_s1/>
+</P_inicio_apagarA>
+<P_apagar_primeiro>
+<block id="0" name="q0"><tag>P_apagar_primeiro_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>P_apagar_primeiro_s1</tag><x>270.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>+</read><write/><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write/><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>1</read><write/><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write/><move>R</move></transition>
+<transition><from>0</from><to>1</to><read>#</read><write/><move>R</move></transition>
+<P_apagar_primeiro_s0/>
+<P_apagar_primeiro_s1/>
+</P_apagar_primeiro>
+<P_apagar_ultimo>
+<block id="0" name="q0"><tag>P_apagar_ultimo_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>P_apagar_ultimo_s1</tag><x>270.0</x><y>100.0</y></block>
+<block id="2" name="q2"><tag>P_apagar_ultimo_s2</tag><x>440.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write>X</write><move>R</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>L</move></transition>
+<transition><from>1</from><to>1</to><read>1</read><write/><move>L</move></transition>
+<transition><from>1</from><to>1</to><read>X</read><write/><move>L</move></transition>
+<transition><from>1</from><to>1</to><read>+</read><write/><move>L</move></transition>
+<transition><from>1</from><to>1</to><read>-</read><write/><move>L</move></transition>
+<transition><from>1</from><to>2</to><read>#</read><write/><move>L</move></transition>
+<P_apagar_ultimo_s0/>
+<P_apagar_ultimo_s1/>
+<P_apagar_ultimo_s2/>
+</P_apagar_ultimo>
+<P_restaurar>
+<block id="0" name="q0"><tag>P_restaurar_s0</tag><x>100.0</x><y>100.0</y><initial/></block>
+<block id="1" name="q1"><tag>P_restaurar_s1</tag><x>270.0</x><y>100.0</y></block>
+<block id="2" name="q2"><tag>P_restaurar_s2</tag><x>440.0</x><y>100.0</y></block>
+<block id="3" name="q3"><tag>P_restaurar_s3</tag><x>610.0</x><y>100.0</y><final/></block>
+<transition><from>0</from><to>0</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>#</read><write>#</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>+</read><write>+</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>-</read><write>-</write><move>L</move></transition>
+<transition><from>0</from><to>0</to><read>X</read><write>X</write><move>L</move></transition>
+<transition><from>0</from><to>1</to><read/><write/><move>R</move></transition>
+<transition><from>1</from><to>1</to><read>1</read><write>1</write><move>R</move></transition>
+<transition><from>1</from><to>1</to><read>#</read><write>#</write><move>R</move></transition>
+<transition><from>1</from><to>1</to><read>+</read><write>+</write><move>R</move></transition>
+<transition><from>1</from><to>1</to><read>-</read><write>-</write><move>R</move></transition>
+<transition><from>1</from><to>1</to><read>X</read><write>1</write><move>R</move></transition>
+<transition><from>1</from><to>2</to><read/><write/><move>L</move></transition>
+<transition><from>2</from><to>2</to><read>1</read><write>1</write><move>L</move></transition>
+<transition><from>2</from><to>2</to><read>#</read><write>#</write><move>L</move></transition>
+<transition><from>2</from><to>2</to><read>+</read><write>+</write><move>L</move></transition>
+<transition><from>2</from><to>2</to><read>-</read><write>-</write><move>L</move></transition>
+<transition><from>2</from><to>3</to><read/><write/><move>R</move></transition>
+<P_restaurar_s0/>
+<P_restaurar_s1/>
+<P_restaurar_s2/>
+<P_restaurar_s3/>
+</P_restaurar>
+</automaton>
+</structure>
