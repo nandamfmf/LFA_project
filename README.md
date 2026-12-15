@@ -36,6 +36,6 @@ Implementação modular de Máquinas de Turing (MT) no software **JFLAP 7.1** pa
 
 - André Ferreira Lima
 - Gabriel Santa Rosa Cortez
-- Lucas Gabriel da Silva
+- Lucas Gabriel da Silva Lopes
 - Maria Fernanda Magalhaes
 - Nalanda Eduarda Alves da Silva
