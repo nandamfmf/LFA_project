@@ -4,4 +4,6 @@ Implementação modular de Máquinas de Turing (MT) no software JFLAP para o cá
 
 ## Funções Escolhidas
 
-[completar dps]
+Função facil: F1 e F3
+Função Média: M1 e M3
+Função Difícil: D1 e D2
