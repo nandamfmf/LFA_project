@@ -22,7 +22,7 @@ Implementação em **JFLAP 7.1** de uma Máquina de Turing determinística de fi
 
 ```text
 D2/
-├── main.jff         # Máquina principal (integra os blocos e estados de controle)
+├── principal.jff         # Máquina principal (integra os blocos e estados de controle)
 ├── ir_fim.jff            # Bloco: posiciona o cabeçote no último símbolo da cadeia
 ├── ir_inicio.jff         # Bloco: posiciona o cabeçote no primeiro símbolo da cadeia
 ├── apagar_elemento.jff   # Bloco: remove um elemento racional completo (±p/q#)
