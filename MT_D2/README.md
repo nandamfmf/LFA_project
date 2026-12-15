@@ -22,26 +22,13 @@ Implementação em **JFLAP 7.1** de uma Máquina de Turing determinística de fi
 
 ```text
 D2/
-├── principal.jff         # Máquina principal (integra os blocos e estados de controle)
+├── main.jff         # Máquina principal (integra os blocos e estados de controle)
 ├── ir_fim.jff            # Bloco: posiciona o cabeçote no último símbolo da cadeia
 ├── ir_inicio.jff         # Bloco: posiciona o cabeçote no primeiro símbolo da cadeia
 ├── apagar_elemento.jff   # Bloco: remove um elemento racional completo (±p/q#)
 ├── apagar_direita.jff    # Bloco: remove o trecho contíguo restante à direita
 └── README.md
 ```
-
-> **Observação:** o JFLAP 7.1 (`<type>turingbb</type>`) incorpora uma cópia de cada sub-autômato dentro de `principal.jff`. Os arquivos `.jff` individuais são mantidos na mesma pasta em sincronia com as versões embutidas.
-
----
-
-## Arquitetura e Blocos de Construção
-
-| Bloco | Finalidade | Pré-condição | Pós-condição |
-| :--- | :--- | :--- | :--- |
-| `ir_fim` | Avança à direita até o primeiro `□` e recua uma célula (`L`). | Cadeia contígua $w \in \{1,+,-,/,\#\}^+$; cabeçote em $w$ (ou no `□` logo à direita de $w$). | Fita inalterada ($w$); cabeçote no símbolo mais à direita de $w$. |
-| `ir_inicio` | Recua à esquerda até o primeiro `□` e avança uma célula (`R`). | Cadeia contígua $w \in \{1,+,-,/,\#\}^+$; cabeçote em $w$ (ou no `□` logo à esquerda de $w$). | Fita inalterada ($w$); cabeçote no símbolo mais à esquerda de $w$. |
-| `apagar_elemento` | Apaga um racional completo (`±p/q#`) e avança (`R`). | `±p/q#w`, com $p \in \{1\}^*$, $q \in \{1\}^+$ e $w \in \{1,+,-,/,\#\}^*$; cabeçote no sinal (`+` ou `-`). | `±p/q#` substituído por $\square^{\vert{}p\vert{}+\vert{}q\vert{}+3}\,w$; cabeçote no 1º símbolo de $w$ (ou em `□`, se $w$ for vazia). |
-| `apagar_direita` | Apaga o símbolo atual e os contíguos à direita até `□`, recuando (`L`). | `□r`, com $r \in \{1,+,-,/,\#\}^*$ (podendo ser vazia); cabeçote no 1º símbolo de $r$ (ou no `□` seguinte, se $r$ for vazia). | $r$ substituído por $\square^{\vert{}r\vert{}}$; cabeçote no `□` imediatamente à esquerda do primeiro `□` após $r$. |
 
 ### Estados auxiliares na `principal.jff`
 
@@ -73,18 +60,3 @@ ao ler '#' no final:
 1. Abra o **JFLAP 7.1** e carregue `principal.jff` (**File → Open...**).
 2. **Testes em lote:** acesse **Input → Multiple Run**, cole as entradas da seção abaixo (uma por linha, sem espaços) e execute.
 3. **Verificação de fita e cabeçote:** acesse **Input → Step...** para validar que, nas entradas aceitas, não há símbolos residuais na fita e o cabeçote termina exatamente sobre `+` ou `-`.
-
-> Se precisar alterar qualquer bloco individual, atualize também as instâncias embutidas correspondentes em `principal.jff` (2 de `ir_fim`, 3 de `ir_inicio`, 1 de `apagar_elemento` e 1 de `apagar_direita`) e execute os testes novamente.
-
----
-
-## Complexidade de Passos
-
-Para uma entrada válida $X_1\#\dots\#X_m\#1^{i+1}$ ($1 \le i \le m$), sejam $L_j = |X_j|$, $\ell_j = L_j + 1$, $S = \sum_{j=1}^{m} \ell_j = S_{\text{esq}} + \ell_i + S_{\text{dir}}$ e $n = S + i + 1$. Contando cada transição (incluindo ligações entre blocos e laços auxiliares), com `q1 → ir_fim` usando movimento `S` (some `+1` se alterada para `L`):
-
-$$T = \sum_{j=1}^{i-1} (2j + 1)\ell_j + (2i + 2)(\ell_i + S_{\text{dir}}) + i^2 + 3i + 8$$
-
-* **Classe assintótica:** $T(n) \in O(n^2)$.
-* **Melhor caso ($i = 1$):** $T = 4n + 4 \in \Theta(n)$.
-* **Pior caso (ex.: $m = i$ elementos mínimos `+/1#`, com $\ell_j = 4$ e $n = 5m + 1$):** $T = 5m^2 + 11m + 12 \in \Theta(n^2)$.
-* **Exemplos:** `+/1#11` executa **28 passos**; `+1/11#-11/1#+/1#111` executa **96 passos**.
